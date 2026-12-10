@@ -69,3 +69,11 @@ def test_delete_user(client: TestClient):
     response = client.get("/api/v1/users/2")
     assert response.status_code == 404
     assert response.json() == {"detail": "User not found"}
+
+
+def test_create_user_with_negative_age(client: TestClient):
+    response = client.post(
+        "/api/v1/users/",
+        json={"name": "Test User", "age": -1, "male": True},
+    )
+    assert response.status_code == 422
