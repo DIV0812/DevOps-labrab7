@@ -1,11 +1,11 @@
 from typing import Optional
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class CreateUser(BaseModel):
     name: str
-    age: int
+    age: int = Field(ge=0, le=120)
     male: bool = True
 
 
@@ -18,5 +18,5 @@ class UserInfo(BaseModel):
 
 class UpdateUser(BaseModel):
     name: Optional[str] = None
-    age: Optional[int] = None
+    age: Optional[int] = Field(default=None, ge=0, le=120)
     male: Optional[bool] = None
